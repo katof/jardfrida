@@ -500,7 +500,7 @@
     HOLE_IDS.forEach(id => {
       const x = BX[id], w = 46;
       const heiti = el('text', {x:x + w / 2, y:20, 'text-anchor':'middle', 'font-family':'IBM Plex Mono, monospace', 'font-size':13, 'font-weight':600, fill:'#1E2326'}, bord);
-      if (!drilled.has(id)){ heiti.textContent = id + ' · ikki borað enn'; heiti.setAttribute('fill', '#585F65'); return; }
+      if (!drilled.has(id)){ heiti.textContent = id; heiti.setAttribute('fill', '#585F65'); const enn = el('text', {x:x + w / 2, y:by(225) + 4, 'text-anchor':'middle', 'font-family':'IBM Plex Mono, monospace', 'font-size':11, fill:'#585F65'}, bord); enn.textContent = 'ikki borað enn'; return; }
       heiti.textContent = id + ' · ' + stoda[id] + ' m';
       let m = stoda[id];
       const tot = EXAMPLE[id].reduce((a, [, h]) => a + h, 0) * M_CM;
