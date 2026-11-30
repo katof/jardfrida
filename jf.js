@@ -324,3 +324,87 @@
     ordVis(false);
   }
 })();
+
+/* ── Víðari til næsta part ─────────────────────────────────────────────
+   Niðast í hvørjum parti av eini gongd kemur ein knøttur, sum letur næsta
+   part upp og flytur síðuna upp til partarnar. Í tunnilgongdini er pílurin
+   ein borikjarni, sum borar víðari. Í gongdini um Malla rullar Malli avstað. */
+(function () {
+  var tablist = document.querySelector('.jf-phases[role="tablist"]');
+  if (!tablist) return;
+  var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+  if (tabs.length < 2) return;
+
+  var stilur = document.createElement('style');
+  stilur.textContent =
+    '.jf .jf-vidari{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;margin:26px 0 0;padding:16px 20px;' +
+      'background:#fff;border:2px solid #1E2326;border-radius:2px;box-shadow:5px 5px 0 #1E2326;cursor:pointer;text-align:left;font:inherit;color:#1E2326;text-decoration:none;' +
+      'transition:transform .15s ease,box-shadow .15s ease}' +
+    '.jf .jf-vidari:hover,.jf .jf-vidari:focus-visible{transform:translate(2px,2px);box-shadow:3px 3px 0 #1E2326;outline:none}' +
+    '.jf .jf-vidari:focus-visible{outline:3px solid #2A6A80;outline-offset:3px}' +
+    '.jf .jf-vidari-tekst{display:grid;gap:2px;min-width:0}' +
+    '.jf .jf-vidari-tekst small{font:600 .8rem/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#585F65}' +
+    '.jf .jf-vidari-tekst b{font:700 1.3rem/1.2 "Fraunces",Georgia,serif}' +
+    '.jf .jf-vidari svg{flex:0 0 auto;width:170px;height:auto;overflow:visible}' +
+    '.jf .jf-vidari .jf-v-kjarni{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}' +
+    '.jf .jf-vidari:hover .jf-v-kjarni,.jf .jf-vidari:focus-visible .jf-v-kjarni{transform:translateX(16px)}' +
+    '.jf .jf-vidari .jf-v-dust{opacity:0;transition:opacity .2s ease .25s}' +
+    '.jf .jf-vidari:hover .jf-v-dust,.jf .jf-vidari:focus-visible .jf-v-dust{opacity:1}' +
+    '.jf .jf-vidari .jf-v-malli{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.4,0,.2,1)}' +
+    '.jf .jf-vidari:hover .jf-v-malli,.jf .jf-vidari:focus-visible .jf-v-malli{transform:translateX(74px) rotate(360deg)}' +
+    '@media (max-width:560px){.jf .jf-vidari svg{width:112px}.jf .jf-vidari-tekst b{font-size:1.1rem}}' +
+    '@media (prefers-reduced-motion:reduce){.jf .jf-vidari,.jf .jf-vidari *{transition:none!important}}';
+  document.head.appendChild(stilur);
+
+  // Borikjarni við løgum og einum gulum oddi
+  var KJARNI =
+    '<svg viewBox="0 0 170 46" aria-hidden="true">' +
+    '<g class="jf-v-dust" fill="#B9AFA0"><circle cx="6" cy="10" r="2.2"/><circle cx="12" cy="36" r="1.8"/><circle cx="2" cy="26" r="1.6"/></g>' +
+    '<g class="jf-v-kjarni">' +
+    '<rect x="14" y="13" width="26" height="20" fill="#7A8086"/><rect x="40" y="13" width="14" height="20" fill="#A4533A"/>' +
+    '<rect x="54" y="13" width="40" height="20" fill="#7A8086"/><rect x="94" y="13" width="22" height="20" fill="#2E3236"/>' +
+    '<rect x="14" y="13" width="102" height="20" rx="3" fill="none" stroke="#1E2326" stroke-width="2.5"/>' +
+    '<path d="M116 4 L150 23 L116 42 Z" fill="#F2C230" stroke="#1E2326" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '</g></svg>';
+  // Malli rullar eftir eini prikkutari leið móti einum píli
+  var MALLI =
+    '<svg viewBox="0 0 170 46" aria-hidden="true">' +
+    '<path d="M6 41 H164" stroke="#B9AFA0" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>' +
+    '<path d="M132 23 H160 M149 12 L161 23 L149 34" fill="none" stroke="#1E2326" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<g class="jf-v-malli"><path d="M8 26 C7 16 14 9 25 8 C37 7 45 14 45 24 C45 33 37 39 26 39 C15 39 9 34 8 26 Z" fill="#7E858B" stroke="#1E2326" stroke-width="2.5"/>' +
+    '<circle cx="20" cy="22" r="3.4" fill="#fff"/><circle cx="32" cy="22" r="3.4" fill="#fff"/><circle cx="20.8" cy="22.4" r="1.8" fill="#1E2326"/><circle cx="32.8" cy="22.4" r="1.8" fill="#1E2326"/>' +
+    '<path d="M21 30 Q26 34 31 30" fill="none" stroke="#1E2326" stroke-width="2" stroke-linecap="round"/>' +
+    '<circle cx="14" cy="30" r="1.5" fill="#5C6369"/><circle cx="38" cy="31" r="1.3" fill="#5C6369"/></g></svg>';
+
+  function heiti(tab) {
+    var n = tab.querySelector('.jf-n');
+    var tal = n ? n.textContent.trim() : '';
+    var navn = tab.textContent.replace(tal, '').trim();
+    return { tal: tal, navn: navn };
+  }
+
+  tabs.forEach(function (tab, i) {
+    var panel = document.getElementById(tab.getAttribute('aria-controls'));
+    if (!panel) return;
+    var erMalli = /^phase-m/.test(panel.id);
+    var el;
+    if (i < tabs.length - 1) {
+      var n = heiti(tabs[i + 1]);
+      el = document.createElement('button');
+      el.type = 'button';
+      el.innerHTML = '<span class="jf-vidari-tekst"><small>' + (erMalli ? 'Rulla víðari' : 'Bora víðari') + ' · næsti partur</small><b>' + n.tal + ' · ' + n.navn + '</b></span>' + (erMalli ? MALLI : KJARNI);
+      el.addEventListener('click', function () {
+        tabs[i + 1].click();
+        var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        tablist.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+        try { tabs[i + 1].focus({ preventScroll: true }); } catch (e) {}
+      });
+    } else {
+      el = document.createElement('a');
+      el.href = '/jardfrida/gongdir';
+      el.innerHTML = '<span class="jf-vidari-tekst"><small>Tit eru komin á mál</small><b>Vel eina aðra gongd</b></span>' + (erMalli ? MALLI : KJARNI);
+    }
+    el.className = 'jf-vidari';
+    panel.appendChild(el);
+  });
+})();
