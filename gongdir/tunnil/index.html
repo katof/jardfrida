@@ -335,6 +335,7 @@
       return;
     }
     const r = rng(42);
+    { const cp = el('clipPath', {id:'kd'}, defs); el('rect', {x:20, y:25, width:560, height:100, rx:50}, cp); svg = el('g', {'clip-path':'url(#kd)'}, svg); }
     for (let i=0;i<700;i++){ const x=30+r()*540, y=30+r()*90; if ((x<70||x>530) && (y<45||y>105)) continue; el('circle',{cx:x,cy:y,r:.6+r()*.8,fill:r()>.5?'#262A2E':'#7D858B'},svg); }
     // smá hol
     for (let i=0;i<22;i++){ const x=HOT.hol[0]+(r()-.5)*80, y=HOT.hol[1]+(r()-.5)*50; const rr=2+r()*4;

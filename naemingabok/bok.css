@@ -152,3 +152,5 @@ img { max-width:100%; display:block; }
 .svar-steinur p { margin:1mm 0 0; }
 .bolkur.nýsíða { break-before:page; }
 .klippisida { break-before:page; }
+.partur { break-after:avoid; }
+.kelda { font-size:8.5pt; color:var(--soft); margin:3mm 0 0; }
