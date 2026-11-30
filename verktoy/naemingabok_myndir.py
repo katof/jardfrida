@@ -65,25 +65,5 @@ with sync_playwright() as pw:
     mynd(page, '#phase-m1 .jf-mynd svg', 'm-dos', 0)
     mynd(page, '#phase-m2 .jf-mynd svg', 'm-sproyta', 0)
 
-    # ---- Hvussu vórðu Føroyar til? ----
-    page.goto(BASE + '/gongdir/hvussu-vordu-foroyar-til/', wait_until='load'); page.wait_for_timeout(500); page.evaluate(FJAL)
-    page.evaluate("""() => { const s = document.getElementById('jfJord'); s.querySelectorAll('text').forEach(t => t.remove());
-      const NS = 'http://www.w3.org/2000/svg';
-      const add = (x, y, n) => { const c = document.createElementNS(NS,'circle'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',13); c.setAttribute('fill','#fff'); c.setAttribute('stroke','#1E2326'); c.setAttribute('stroke-width',2.5); s.appendChild(c);
-        const t = document.createElementNS(NS,'text'); t.setAttribute('x',x); t.setAttribute('y',y+5); t.setAttribute('text-anchor','middle'); t.setAttribute('font-size',15); t.setAttribute('font-weight',700); t.setAttribute('font-family','Atkinson Hyperlegible, sans-serif'); t.textContent = n; s.appendChild(t); };
-      const l = document.createElementNS(NS,'path'); l.setAttribute('d','M282 58 L314 22'); l.setAttribute('stroke','#1E2326'); l.setAttribute('stroke-width',2); s.appendChild(l);
-      add(322, 16, '1'); add(170, 52, '2'); add(170, 112, '3'); add(170, 172, '4'); }""")
-    mynd(page, '#jfJord', 'f-jordin')
-    mynd(page, '#jfPlatur', 'f-platur-1')
-    page.click('#jfPlaturKn'); page.wait_for_timeout(1900); mynd(page, '#jfPlatur', 'f-platur-2')
-    page.wait_for_timeout(2600); mynd(page, '#jfPlatur', 'f-platur-3')
-    page.evaluate(BOKSTAVIR, ['.jf-hamar[data-hamar="log"]', {'kol':'A', 'lavafla':'B', 'royd':'C', 'mark':'D'}])
-    mynd(page, '.jf-hamar[data-hamar="log"] svg', 'f-hamar-log')
-    page.evaluate(BOKSTAVIR, ['.jf-hamar[data-hamar="innskot"]', {'syll':'A@200', 'gjogv':'B', 'gong':'C'}])
-    mynd(page, '.jf-hamar[data-hamar="innskot"] svg', 'f-hamar-innskot')
-    for k in ['lkEldgos','lkEldgos','lkPausa','lkEldgos','lkEldgos','lkPausa','lkEldgos']:
-        page.click('#' + k); page.wait_for_timeout(1500)
-    page.click('#lkVik'); page.wait_for_timeout(1700)
-    mynd(page, '#lagkaka', 'f-lagkaka')
     b.close()
 print('ok', sorted(os.listdir(UT)))
