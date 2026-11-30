@@ -142,7 +142,7 @@ STEINAR4 = [
 def stein_vid_sporum(nr, svg):
     return (f'<div class="spor"><svg viewBox="-60 -50 120 100">{svg}</svg><div><b>Steinur {nr}</b>'
             + '<p class="spurn" style="margin:1mm 0 0">Eg síggi:</p>' + kross(['hvassar kantar', 'skøvur', 'eina slætta flatu', 'rundur'], 'linja')
-            + '<p class="spurn" style="margin:1mm 0 0">Tað kann benda á:</p>' + kross(['Frostið kann hava brotið hann leysan', 'Ísurin kann hava flutt hann', 'Vatnið kann hava rullað hann'])
+            + linjur(2, 'Hvat kann vera hent við steininum? Hvørji spor stuðla tí?')
             + '<div class="linjur"><span></span></div></div></div>')
 spor_html = ''.join(stein_vid_sporum(n, g) for n, g in STEINAR4)
 
@@ -188,7 +188,7 @@ bolkur('Roynd', 'Látið ísin skríða oman brekkuna',
   ol(['Dagin fyri: Fyllið eina plastdós við vatni, sandi og smásteinum, og setið hana í frystaran.', 'Oysið sand og smásteinar í ein djúpan bakka, og leggið hann á skák á bókum.', 'Leggið ísklumpin ovast, og skumpið hann varliga oman brekkuna.', 'Latið ísin liggja niðast, til hann er bráðnaður.']),
   tvey(ramma(42, 'Brekkan áðrenn'), ramma(42, 'Brekkan aftaná')),
   tala('jf', '»Tað, sum liggur eftir, tá ið ísurin er bráðnaður, eitur morena: blandað, leyst tilfar – grót, sandur og leirur – sum jøkulsísur hevur flutt við sær og lagt frá sær.«')),
-bolkur('Uppgáva', 'Frost, ísur ella vatn?', p('Hygg væl at hvørjum steini. Set fyrst kross við tað, tú sært. Set síðan kross við ta frágreiðing, sum hóskar best til sporini, og skriva hví.'), spor_html,
+bolkur('Uppgáva', 'Frost, ísur ella vatn?', p('Hygg væl at hvørjum steini. Set fyrst kross við tað, tú sært. Skriva síðan, hvat kann vera hent við steininum, og hvørji spor stuðla tí.'), spor_html,
   ráð('Ein rundur steinur ella ein skøva er ikki í sjálvum sær prógv. Hvassir kantar vísa, at vatn ikki hevur rullað steinin. Frost kann spreingja ein stein leysan, men tað ger ikki skøvur. Hygg eftir fleiri sporum.', 'Minst til')),
 partur(4, 'Søgan hjá tínum steini', K2),
 bolkur('Úti', 'Áðrenn tit fara út',
