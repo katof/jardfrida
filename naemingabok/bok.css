@@ -140,3 +140,15 @@ img { max-width:100%; display:block; }
 .ordalisti dl div { break-inside:avoid; margin-bottom:3mm; }
 .ordalisti dt { font:700 11pt "Fraunces", serif; }
 .ordalisti dd { margin:0; font-size:10pt; }
+
+/* Aftast: Soleiðis las Jarðfríða + klippisíða */
+.ávaring { margin:0 0 3mm; padding:2.5mm 4mm; border:1.4px dashed var(--tuff); border-radius:2mm; font-size:10pt; color:var(--ink); background:#fff; }
+.ávaring b { color:var(--tuff); }
+.eydkenni { margin:0; }
+.eydkenni div { display:grid; grid-template-columns:42mm 1fr; gap:4mm; padding:2mm 0; border-top:1px solid var(--line); break-inside:avoid; }
+.eydkenni dt { font-weight:700; }
+.eydkenni dd { margin:0; }
+.svar-steinur { break-inside:avoid; }
+.svar-steinur p { margin:1mm 0 0; }
+.bolkur.nýsíða { break-before:page; }
+.klippisida { break-before:page; }
