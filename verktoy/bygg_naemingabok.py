@@ -179,7 +179,7 @@ tala('malli', '»Kanska breyt eg meg leysan soleiðis! Jarðfeingi sigur »frost
 partur(3, 'Spor eftir ísinum', K2),
 bolkur('Roynd', 'Gníggið ísin yvir málingina',
   mynd(M + 'm-is-maling.png', 'Eitt málað træpetti og tríggir ísterningar: ein reinur, ein við sandi og ein við grúsi.', 80),
-  ol(['Gitið fyrst: Hvat fer at henda við málingini?', 'Gníggið ein reinan ísterning fram og aftur yvir træpettið. Koma skøvur í málingina?', 'Trýstið ein ísterning niður í sand, og gníggið hann sama veg.', 'Roynið eisini at trýsta ísterningin í grús.', 'Kannið málingina við sjóneykuni.']),
+  ol(['Dagin fyri: Koyrið eitt sindur av sandi í nøkur rúm í einum ísterningabakka og grús í onnur. Latið nøkur rúm vera uttan sand og grús. Fyllið øll rúmini við vatni, og setið bakkan í frystaran.', 'Gitið fyrst: Hvat fer at henda við málingini?', 'Gníggið ein reinan ísterning fram og aftur yvir málaða træpettið. Koma skøvur í málingina?', 'Takið ein ísterning, har sandur er frystur inn í ísin, og gníggið hann sama veg.', 'Roynið eisini ein ísterning, har grús er fryst inn í ísin.', 'Kannið málingina við sjóneykuni.']),
   ramma(40, 'Tekna skøvurnar, tú sært'),
   linjur(2, 'Var tað ísurin sjálvur ella tilfarið í honum, sum gjørdi skøvurnar?'),
   ráð('Brúkið klút ella vøtt um ísterningin, so verða hendurnar ikki ov kaldar.')),
